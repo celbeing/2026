@@ -1,7 +1,22 @@
-a = [i for i in range(1, 100) if i % 3 == 0]
-for b in a:
-    print(b)
+def sol():
+    n = int(input())
+    a, b, c, r, d = 0, 0, 0, 0, 0
+    for _ in range(n):
+        x, y, z, p = map(int, input().split())
+        r += p-d
+        d = p
+        if a < x:
+            r -= x-a
+            a = x
+        if b < y:
+            r -= y-b
+            b = y
+        if c < z:
+            r -= z-c
+            c = z
+        if r < 0:
+            return 0
+    return 1
 
-fib = []
-fib = [1 if i < 2 else (fib[-1]+fib[-2]) for i in range(1, 100)]
-print(fib)
+for _ in range(int(input())):
+    print('YES' if sol() else 'NO')

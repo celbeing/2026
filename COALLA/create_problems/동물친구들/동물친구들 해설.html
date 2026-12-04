@@ -1,0 +1,820 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>동물친구들 해설</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+/* Layout: 설득의 왕 해설과 같은 한 열 읽기 흐름. 설명과 데모 카드가 같은 너비를 쓴다. 동물마다 고정 색(g1~g5)을 주어 그래프, 시간표, 표가 같은 색으로 이어진다. */
+:root{
+  --bg:#F3F6F5; --surface:#FFFFFF; --ink:#26302E; --muted:#6A7773; --line:#DCE3E0; --line-strong:#AEB9B5;
+  --accent:#3C7A82; --accent-soft:#DDEBEC; --hot:#C07F33; --hot-soft:#F6E8D4; --cut:#C3CBC8;
+  --g1:#C3DCCF; --g2:#C8D8EA; --g3:#ECDDBA; --g4:#E8C9C9; --g5:#D5CCE6;
+  --f-display:"Noto Serif KR", "Nanum Myeongjo", serif;
+  --f-body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1A201F; --surface:#222A29; --ink:#E2E8E6; --muted:#97A4A0; --line:#333D3B; --line-strong:#56625F;
+  --accent:#7DB9BF; --accent-soft:#29393B; --hot:#E1A862; --hot-soft:#3D3224; --cut:#47524F;
+  --g1:#3E5A4D; --g2:#3D4D62; --g3:#5B5037; --g4:#5D4242; --g5:#4C4460;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#1A201F; --surface:#222A29; --ink:#E2E8E6; --muted:#97A4A0; --line:#333D3B; --line-strong:#56625F;
+  --accent:#7DB9BF; --accent-soft:#29393B; --hot:#E1A862; --hot-soft:#3D3224; --cut:#47524F;
+  --g1:#3E5A4D; --g2:#3D4D62; --g3:#5B5037; --g4:#5D4242; --g5:#4C4460;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.75; word-break:keep-all; margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 96px}
+.wrap{max-width:1080px; margin:0 auto}
+header{padding-block:56px 12px}
+.eyebrow{font-size:13px; letter-spacing:.08em; color:var(--muted); margin:0 0 6px}
+h1{font-family:var(--f-display); font-weight:600; font-size:clamp(30px,5vw,40px); margin:0; line-height:1.3; text-wrap:balance}
+.lede{color:var(--muted); margin:10px 0 0}
+.tags{display:flex; gap:8px; margin-top:22px; flex-wrap:wrap}
+.tag{border:1px solid var(--line); border-radius:999px; padding:4px 14px; font-size:13.5px; color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+section.step{padding-block:56px 8px}
+section.step + section.step{border-top:1px solid var(--line)}
+h2{font-size:22px; font-weight:600; margin:0 0 14px; line-height:1.4; text-wrap:balance; display:flex; gap:12px; align-items:baseline}
+h2 .no{font-family:var(--f-mono); font-size:14px; color:var(--muted); font-weight:400}
+h3{font-size:16px; font-weight:600; margin:28px 0 6px}
+p{margin:0 0 14px}
+.key{background:var(--accent-soft); border-radius:10px; padding:14px 18px; margin:18px 0}
+.key strong{color:var(--accent)}
+code, .mono{font-family:var(--f-mono); font-size:.9em}
+p code, li code, .key code, td code{background:var(--accent-soft); padding:1px 6px; border-radius:5px}
+.key code{background:var(--surface)}
+ul{padding-left:1.2em; margin:0 0 14px}
+
+/* demo card */
+.demo{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px; margin:24px 0 12px; min-width:0}
+.stage{display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:28px; align-items:start}
+.stage.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.canvas svg{width:100%; height:auto; display:block; max-height:360px}
+.side{display:flex; flex-direction:column; gap:18px; min-width:0}
+.lbl{font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 2px}
+.big{font-family:var(--f-mono); font-size:56px; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.big .of{font-size:16px; color:var(--muted)}
+.big.over{color:var(--hot)}
+.stat{font-family:var(--f-mono); font-size:15px; overflow-wrap:anywhere}
+.calc{font-family:var(--f-mono); font-size:13.5px; line-height:1.7}
+.calc b{font-weight:500; color:var(--accent)}
+.calc .bad{color:var(--hot)}
+.caption{margin:18px 0 0; min-height:3.6em; font-size:16.5px}
+.controls{display:flex; gap:8px; align-items:center; margin-top:16px; flex-wrap:wrap}
+.controls button, .seg button{font:inherit; font-size:14px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:8px; padding:6px 14px; cursor:pointer}
+.controls button.primary{background:var(--accent); color:var(--surface); border-color:var(--accent)}
+.controls button:disabled{opacity:.4; cursor:default}
+.controls .pos{margin-left:auto; color:var(--muted); font-family:var(--f-mono); font-size:13px}
+.seg{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:16px}
+.seg span{font-size:13.5px; color:var(--muted); margin-right:4px}
+.seg button{padding:3px 10px; font-size:13.5px}
+.seg.num button{font-family:var(--f-mono); font-size:13px; min-width:34px}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.below{margin-top:14px}
+.below .lbl{margin-bottom:6px}
+
+/* svg graph */
+.e{stroke:var(--line-strong); stroke-width:3; stroke-linecap:round}
+.e-hot{stroke:var(--hot); stroke-width:6}
+.el rect{fill:var(--surface); stroke:var(--line)}
+.el text{fill:var(--muted); font:500 12px var(--f-mono); text-anchor:middle}
+.el-hot rect{stroke:var(--hot)} .el-hot text{fill:var(--hot)}
+.n circle,.n rect{fill:var(--surface); stroke:var(--line-strong); stroke-width:2; transition:fill .3s, stroke .2s}
+.n text{fill:var(--ink); font:600 16px var(--f-body); text-anchor:middle; pointer-events:none}
+.n text.door{font-size:13px}
+.n-cur circle,.n-cur rect{stroke:var(--hot); stroke-width:5}
+.n-look circle,.n-look rect{stroke:var(--accent); stroke-width:3.5; stroke-dasharray:5 4}
+.n-via circle,.n-via rect{stroke:var(--accent); stroke-width:4}
+.hop{stroke:var(--hot); stroke-width:3; stroke-dasharray:7 7; fill:none}
+
+/* time strip */
+.ts-base{stroke:var(--line); stroke-width:1}
+.ts-tick{stroke:var(--line); stroke-width:1}
+.ts-t{fill:var(--muted); font:12px var(--f-mono); text-anchor:middle}
+.ts-r{fill:var(--ink); font:500 13px var(--f-body)}
+.ts-bar{stroke:var(--line-strong); stroke-width:1}
+.ts-k{stroke:var(--muted); stroke-width:1.5; stroke-dasharray:4 4}
+.ts-now{stroke:var(--hot); stroke-width:2.5}
+.ts-dot{fill:var(--accent); stroke:var(--surface); stroke-width:2}
+.ts-miss{fill:none; stroke:var(--hot); stroke-width:2.5}
+.ts-bar.dim{opacity:.35}
+svg.strip{width:100%; height:auto; display:block}
+
+/* flowchart */
+.ah{fill:var(--muted)}
+.fc-box{fill:var(--surface); stroke:var(--line-strong); stroke-width:1.5}
+.fc-pill{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5}
+.fc-dia{fill:var(--bg); stroke:var(--accent); stroke-width:1.5}
+.fc-key{fill:var(--hot-soft); stroke:var(--hot); stroke-width:2}
+.fc-t{fill:var(--ink); font:14px var(--f-body); text-anchor:middle}
+.fc-t.m{font:13px var(--f-mono)}
+.fc-a{fill:none; stroke:var(--muted); stroke-width:1.5}
+.fc-l{fill:var(--muted); font:12.5px var(--f-body)}
+.fc-head{fill:var(--muted); font:13px var(--f-body); text-anchor:middle; letter-spacing:.04em}
+.fcs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:24px 0}
+.fcs .demo{margin:0}
+.fcs svg{width:100%; height:auto; display:block}
+
+/* chips, tables */
+.row{display:flex; gap:6px; flex-wrap:wrap}
+.cell{min-width:38px; text-align:center; border:1px solid var(--line); border-radius:8px; padding:3px 6px; font-family:var(--f-mono); font-size:14px; background:var(--surface); transition:background .3s}
+.cell small{display:block; font-size:10.5px; color:var(--muted); line-height:1.2}
+.cell.ring{outline:2px solid var(--hot); outline-offset:1px}
+.empty{color:var(--muted); font-size:14px}
+.scroll{overflow-x:auto; max-width:100%}
+table.mat{border-collapse:separate; border-spacing:4px; font-family:var(--f-mono); font-size:14px; font-variant-numeric:tabular-nums}
+table.mat th{font-weight:400; color:var(--muted); font-size:12.5px; padding:0 4px; white-space:nowrap}
+table.mat td{min-width:44px; text-align:center; border:1px solid var(--line); border-radius:8px; padding:5px 4px; background:var(--surface); transition:background .25s}
+table.mat td.self{color:var(--muted)}
+table.mat td.src{background:var(--accent-soft); border-color:var(--accent)}
+table.mat td.tgt{background:var(--hot-soft); border-color:var(--hot)}
+table.mat td.up{background:var(--accent); border-color:var(--accent); color:var(--surface)}
+.code{font:13px/1.6 var(--f-mono); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px 0; overflow-x:auto}
+.code div{padding:0 14px; white-space:pre}
+.code div.on{background:var(--hot-soft); box-shadow:inset 3px 0 0 var(--hot)}
+.cm{color:var(--muted)}
+.lang{display:flex; gap:6px; margin:18px 0 8px}
+pre.src{font:13.5px/1.65 var(--f-mono); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; overflow-x:auto; margin:0}
+.bits{display:flex; gap:6px; flex-wrap:wrap}
+.bits button{font:inherit; min-width:62px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); padding:6px 8px; cursor:pointer; text-align:center}
+.bits button small{display:block; font-size:11.5px; color:var(--muted)}
+.bits button b{font-family:var(--f-mono); font-size:22px; font-weight:500}
+.compare{display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 22px; align-items:baseline; margin:20px 0}
+.compare .v{font-family:var(--f-mono); font-size:17px; overflow-wrap:anywhere}
+.compare .bad{color:var(--hot); font-size:20px}
+.compare .good{color:var(--accent); font-size:20px}
+table.lim{border-collapse:collapse; margin:16px 0; font-size:15px; min-width:560px}
+table.lim td, table.lim th{padding:8px 18px 8px 0; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+table.lim th{font-weight:500; color:var(--muted); font-size:13px}
+
+@media (max-width:760px){
+  .stage,.stage.half,.fcs{grid-template-columns:minmax(0,1fr)}
+  .big{font-size:44px}
+  .demo{padding:16px}
+  .compare{grid-template-columns:minmax(0,1fr); gap:2px}
+  .compare .v{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){ .n circle,.n rect,.cell,table.mat td{transition:none} }
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">문항 해설</p>
+  <h1>동물친구들 해설</h1>
+  <p class="lede">정해진 시간에만 나오는 동물을 K초 안에 최대한 많이 보고 출입구로 돌아오는 문제입니다.</p>
+  <div class="tags"><span class="tag">N ≤ 15</span><span class="tag">플로이드–워셜</span><span class="tag">외판원 순회 DP</span><span class="tag">비트마스크</span><span class="tag">이분 탐색</span></div>
+</header>
+
+<main>
+<section class="step">
+  <h2><span class="no">01</span>문제 다시 보기</h2>
+  <p>출입구와 우리는 정점, 길은 가중치가 있는 양방향 간선입니다. 각 우리의 동물은 정해진 시간대에만 나오고, 그 시각에 우리에 있으면 시간을 쓰지 않고 바로 볼 수 있습니다. 기다려도 되고 같은 곳을 다시 지나가도 됩니다.</p>
+  <p>예제를 고르고 직접 따라가 보세요. 그래프 아래 시간표에서 색칠된 막대는 등장 시간대, 주황 세로선은 지금 시각, 점선은 퇴장 제한 K입니다.</p>
+  <div class="demo" id="d-route">
+    <div class="seg" id="route-seg"><span>경로</span></div>
+    <div class="stage">
+      <div>
+        <div class="canvas"><svg></svg></div>
+        <div class="below"><p class="lbl">등장 시간표</p><svg class="strip"></svg></div>
+      </div>
+      <div class="side"></div>
+    </div>
+    <p class="caption"></p>
+    <div class="controls"></div>
+  </div>
+  <p>예제 2의 두 경로가 이 문제의 성격을 보여 줍니다. 가까운 1번 우리에서 동물을 기다리면 2번 동물을 놓칩니다. 먼저 2번을 보고 <b>돌아오는 길에</b> 1번을 봐야 두 마리를 모두 봅니다. 가까운 순서나 빨리 끝나는 순서로 고르는 탐욕법으로는 답을 구할 수 없고, <b>관람 순서를 따져 봐야</b> 합니다. 예제 3에서는 동물을 볼 수는 있어도 제시간에 돌아오지 못하면 그 관람은 인정되지 않습니다.</p>
+</section>
+
+<section class="step">
+  <h2><span class="no">02</span>풀이의 뼈대</h2>
+  <p>먼저 그대로 풀 수 없는 이유를 봅시다. 시각을 상태로 쓰면 K가 10억이라 배열을 만들 수 없습니다. 관람 순서를 모두 시도하면 경우의 수가 N!입니다.</p>
+  <div class="compare">
+    <span>시각을 상태로 쓰기</span><span class="v bad">최대 10<sup>9</sup>칸 × 위치 × 본 동물</span>
+    <span>순서 모두 시도하기</span><span class="v bad">15! ≈ 1.3×10<sup>12</sup>가지</span>
+    <span>이 해설의 풀이</span><span class="v good">2<sup>15</sup> × 15 × 15 ≈ 7.4×10<sup>6</sup></span>
+  </div>
+  <p>N ≤ 15라는 작은 제한은 비트마스크를 쓰라는 신호입니다. 문제를 다음과 같이 나누면 익숙한 <b>외판원 순회(TSP)</b> 꼴이 됩니다.</p>
+  <div class="key"><strong>장소 사이를 어떻게 갈까</strong>는 플로이드–워셜로 미리 정합니다. 그러면 남은 문제는 <strong>어떤 동물을 어떤 순서로 볼까</strong>뿐이고, 이것을 "지금까지 고른 동물 집합"과 "마지막에 본 동물"을 상태로 하는 외판원 순회 DP로 풉니다. 등장 시간대는 전이할 때 이분 탐색으로 처리합니다.</div>
+  <div class="fcs">
+    <div class="demo"><svg id="fc1"></svg></div>
+    <div class="demo"><svg id="fc2"></svg></div>
+  </div>
+  <p>왼쪽이 전체 과정이고, 오른쪽이 DP에서 동물 i 다음에 동물 j를 보는 전이 하나입니다. 다음 절부터 하나씩 살펴봅니다.</p>
+</section>
+
+<section class="step">
+  <h2><span class="no">03</span>플로이드–워셜: 모든 장소 사이의 최단 시간</h2>
+  <p>다음에 볼 동물을 정했다면 그 우리까지 가장 빠른 길로 가는 것이 손해가 없습니다. 일찍 도착하면 기다리면 되기 때문입니다. 그래서 필요한 정보는 모든 두 장소 사이의 최단 시간 <code>dist[u][v]</code>입니다.</p>
+  <p>플로이드–워셜은 경유지 <code>via</code>를 하나씩 늘려 가며, "u에서 v로 바로 가는 것"과 "via를 거쳐 가는 것" 중 빠른 쪽을 고릅니다.</p>
+  <div class="demo" id="d-fw">
+    <div class="stage half">
+      <div class="canvas"><svg></svg></div>
+      <div class="side">
+        <div><p class="lbl">dist 표</p><div class="scroll" data-k="mat"></div></div>
+        <div><p class="lbl">지금 비교</p><div class="calc" data-k="calc">—</div></div>
+      </div>
+    </div>
+    <p class="caption"></p>
+    <div class="controls"></div>
+  </div>
+  <p>예제 1의 1번–3번 구간을 보세요. 경유지 0을 넣었을 때 5가 되었다가, 경유지 2를 넣으면서 4로 줄어듭니다. 입력에 없던 직행 경로가 표에 생긴 것입니다.</p>
+  <div class="key">구현할 때 세 가지를 지키세요. <strong>출입구도 경유지</strong>이므로 0번까지 N+1개 장소를 모두 돌립니다. 같은 두 장소를 잇는 길이 여러 개면 <strong>가장 짧은 길</strong>만 남깁니다. <strong>via 반복문이 가장 바깥</strong>입니다.</div>
+  <p>최단 경로가 다른 우리를 지나갈 수도 있습니다. 그 우리의 동물을 마침 볼 수 있다면 이득일 뿐 손해가 아니고, 그 경우는 해당 동물을 순서에 넣은 다른 경로에서 따로 계산됩니다. 7절에서 다시 다룹니다.</p>
+</section>
+
+<section class="step">
+  <h2><span class="no">04</span>등장 시간대: 도착하면 언제 볼 수 있을까</h2>
+  <p>DP의 전이에서 계속 묻게 될 질문은 이것입니다. <b>j번 우리에 x초에 도착하면, j번 동물을 가장 빨리 언제 볼 수 있을까?</b> 구간이 겹쳐 주어질 수 있으니 먼저 정리합니다.</p>
+  <h3>구간 병합</h3>
+  <p>시작 시각으로 정렬한 뒤 앞에서부터 보면서, 새 구간이 이전 구간과 겹치거나 맞닿으면 이어 붙입니다. 이때 끝 시각은 <code>max</code>로 갱신해야 합니다. 뒤 구간이 앞 구간 안에 통째로 들어갈 수 있기 때문입니다.</p>
+  <div class="demo" id="d-merge">
+    <svg class="strip"></svg>
+    <div class="below"><p class="lbl">병합 결과</p><div class="row" data-k="res"></div></div>
+    <p class="caption"></p>
+    <div class="controls"></div>
+  </div>
+  <h3>이분 탐색</h3>
+  <p>병합이 끝나면 구간의 시작과 끝이 모두 증가합니다. 그러면 <b>끝 시각이 x 이상인 첫 구간</b>을 이분 탐색으로 찾을 수 있습니다. 그 구간이 없으면 볼 수 없고, 있으면 <code>max(x, 구간 시작)</code>이 답입니다. 아래에서 도착 시각을 바꿔 보세요.</p>
+  <div class="demo" id="d-query">
+    <div class="seg num" id="query-seg"><span>도착 시각 x</span></div>
+    <svg class="strip"></svg>
+    <div class="stage half below">
+      <div><p class="lbl">ends</p><div class="row" data-k="ends"></div></div>
+      <div><p class="lbl">starts</p><div class="row" data-k="starts"></div></div>
+    </div>
+    <p class="caption"></p>
+  </div>
+  <div class="key">등장 시각의 양 끝은 포함이므로, x가 구간의 끝과 같아도 볼 수 있습니다. 그래서 <code>bisect_left(ends, x)</code>, C++에서는 <code>lower_bound</code>를 씁니다. 또한 이 함수는 <strong>x가 늦어지면 결과도 같거나 늦어집니다.</strong> 일찍 도착해서 손해 보는 일이 없다는 뜻이고, 다음 절의 DP가 성립하는 근거입니다.</div>
+</section>
+
+<section class="step">
+  <h2><span class="no">05</span>비트마스크로 동물 집합 나타내기</h2>
+  <p>외판원 순회 DP는 "지금까지 고른 동물 집합"을 상태에 넣습니다. 동물이 15마리 이하이므로 집합을 정수 하나로 나타낼 수 있습니다. i번 동물을 고르면 i−1번째 비트를 1로 둡니다. 동물을 눌러 보세요.</p>
+  <div class="demo" id="d-bit">
+    <div class="bits"></div>
+    <div class="below calc" data-k="out"></div>
+  </div>
+  <p>이제 상태를 정의합니다. 집합이 같고 마지막 위치가 같다면 앞으로의 선택은 현재 시각에만 좌우됩니다. 그리고 시각은 이를수록 좋습니다. 늦은 쪽이 할 수 있는 일은 이른 쪽도 기다렸다가 똑같이 할 수 있기 때문입니다. 따라서 가장 이른 시각 하나만 기억하면 됩니다.</p>
+  <div class="key"><code>dp[mask][i]</code> = <strong>mask의 동물을 모두 보고, 마지막으로 i번 동물을 본 가장 이른 시각.</strong> 시각을 상태에 넣지 않고 값으로 저장하기 때문에 K가 10억이어도 상관없습니다.</div>
+</section>
+
+<section class="step">
+  <h2><span class="no">06</span>외판원 순회 DP 따라가기</h2>
+  <p>시작은 출입구에서 첫 동물로 가는 경우입니다. 그다음에는 mask를 1부터 키우면서, 값이 있는 상태 <code>dp[mask][i]</code>마다 아직 고르지 않은 동물 j로 전이합니다.</p>
+  <div class="code" style="margin:16px 0"><div>arrival = dp[mask][i] + dist[i][j]            <span class="cm"># j번 우리 도착</span></div><div>seen    = earliest_seen(j, arrival)           <span class="cm"># 4절의 함수</span></div><div>if seen + dist[j][0] &lt;= K:                    <span class="cm"># 보고 나서 돌아올 수 있으면</span></div><div>    dp[mask | (1 &lt;&lt; j)][j] = min(기존 값, seen)</div></div>
+  <p>예제를 골라 표가 채워지는 과정을 보세요. 표의 행은 mask(왼쪽 비트부터 큰 번호 동물), 열은 마지막으로 본 동물입니다.</p>
+  <div class="demo" id="d-dp">
+    <div class="seg" id="dp-seg"><span>예제</span></div>
+    <div class="stage">
+      <div>
+        <div class="canvas"><svg></svg></div>
+        <div class="below"><p class="lbl">등장 시간표</p><svg class="strip"></svg></div>
+      </div>
+      <div class="side">
+        <div><p class="lbl">dp[mask][i]</p><div class="scroll" data-k="tab"></div></div>
+        <div><p class="lbl">이번 전이</p><div class="calc" data-k="calc">—</div></div>
+        <div><p class="lbl">지금까지의 답</p><div class="big" data-k="best">0</div></div>
+      </div>
+    </div>
+    <p class="caption"></p>
+    <div class="controls"></div>
+  </div>
+  <div class="key"><strong>저장된 상태는 모두 K초 안에 돌아올 수 있는 상태입니다.</strong> <code>seen + dist[j][0] &gt; K</code>인 상태는 지금 바로 돌아가도 늦으니, 동물을 더 보러 가도 늦을 뿐이라 버려도 됩니다. 그래서 답은 값이 있는 상태 중 mask의 1의 개수가 가장 큰 것입니다.</div>
+  <p>일반적인 외판원 순회와 다른 점을 정리하면 다음과 같습니다.</p>
+  <div class="scroll"><table class="lim">
+    <tr><th></th><th>일반적인 외판원 순회</th><th>이 문제</th></tr>
+    <tr><td>dp 값</td><td>지금까지의 최소 비용</td><td>마지막 동물을 본 가장 이른 시각</td></tr>
+    <tr><td>전이</td><td>거리를 더함</td><td>거리를 더한 뒤 등장 시간대에 맞춰 기다림</td></tr>
+    <tr><td>실패하는 전이</td><td>없음</td><td>구간이 끝났거나 제때 돌아올 수 없으면 버림</td></tr>
+    <tr><td>출발점 복귀</td><td>마지막에 비용을 더해 최솟값</td><td>상태를 저장할 때마다 K 이내인지 검사</td></tr>
+    <tr><td>답</td><td>모든 정점을 포함한 mask만 봄</td><td>값이 있는 모든 mask 중 최대 원소 수</td></tr>
+  </table></div>
+</section>
+
+<section class="step">
+  <h2><span class="no">07</span>왜 이것으로 충분할까</h2>
+  <p>DP는 각 동물을 mask에 딱 한 번만 넣고, 이동도 최단 경로로만 합니다. 같은 곳을 다시 지나거나 도중에 동물을 보는 경우까지 다뤄야 하는 문제인데 왜 정답이 나올까요?</p>
+  <h3>같은 곳을 다시 지나는 경우</h3>
+  <p>우리를 다시 지나가는 일은 <code>dist</code> 안에 이미 들어 있습니다. 예제 2의 2번 → 1번 → 0번 이동처럼, 재방문은 "mask에 넣는 일"이 아니라 "최단 경로가 지나가는 일"입니다. mask에는 <b>관람하기로 고른 동물</b>만 기록합니다.</p>
+  <h3>길을 지나다 동물을 보는 경우</h3>
+  <p>DP는 지나가다 본 동물을 mask에 넣지 않으므로, 그 전이만 놓고 보면 동물 수를 적게 셉니다. 하지만 괜찮습니다. 그 동물을 순서에 넣어 그 시각에 들르는 다른 전이가 같은 DP 안에 따로 있고, 그쪽에서 제대로 세어집니다. 아래 증명이 이것을 보장합니다.</p>
+  <h3>최적 경로를 놓치지 않는다</h3>
+  <p>최적 경로가 본 동물을 처음 본 순서대로 a<sub>1</sub>, a<sub>2</sub>, …, a<sub>m</sub>이라고 합시다. DP도 이 순서를 그대로 시도합니다. 앞에서부터 차례로 보면, 최단 경로는 실제 이동보다 느리지 않고, 일찍 도착하면 첫 관람 시각도 늦어지지 않으므로(4절) DP가 a<sub>k</sub>를 보는 시각은 최적 경로보다 늦지 않습니다.</p>
+  <p>최적 경로는 a<sub>k</sub>를 본 뒤에도 K초 안에 돌아왔으니, 더 일찍 같은 장소에 있는 DP 상태도 돌아올 수 있습니다. 즉 퇴장 검사에서 버려지지 않습니다. 그래서 DP의 답은 m 이상입니다.</p>
+  <p>반대로 DP에 저장된 상태는 실제 이동과 기다림으로 실행할 수 있고 돌아올 수도 있으므로, 답이 최적보다 클 수는 없습니다. 두 방향을 합치면 DP의 답은 정확히 m입니다.</p>
+</section>
+
+<section class="step">
+  <h2><span class="no">08</span>코드와 시간 복잡도</h2>
+  <div class="scroll"><table class="lim">
+    <tr><th>단계</th><th>시간</th><th>최대 입력에서</th></tr>
+    <tr><td>플로이드–워셜</td><td><code>O(N³)</code></td><td>16³ = 4,096</td></tr>
+    <tr><td>구간 정렬·병합</td><td><code>O(M log M)</code></td><td>M = 3,000</td></tr>
+    <tr><td>외판원 순회 DP</td><td><code>O(2ᴺ · N² · log M)</code></td><td>전이 약 1.7×10<sup>6</sup>번, 각각 이분 탐색</td></tr>
+  </table></div>
+  <p>전이 횟수는 mask 안의 i와 mask 밖의 j를 고르는 경우의 수이므로 최대 <code>2¹³ × 15 × 14 = 1,720,320</code>번입니다. 메모리는 <code>dp</code> 2¹⁵ × 15칸이면 충분합니다. 전이마다 구간을 앞에서부터 훑으면 동물당 구간 200개만으로도 3×10<sup>8</sup>번을 넘으니 이분 탐색이 필요합니다.</p>
+  <h3>자주 틀리는 부분</h3>
+  <ul>
+    <li><b>자료형:</b> <code>t</code>가 10억이고 최단 경로는 간선을 최대 15개 지나므로 거리는 1.5×10<sup>10</sup>까지 커집니다. C++에서는 <code>long long</code>을 쓰고, INF끼리 더해 넘치지 않게 합니다.</li>
+    <li><b>기다린 시간 포함:</b> 퇴장 검사는 <code>arrival</code>이 아니라 기다린 뒤의 <code>seen</code>으로 해야 합니다.</li>
+    <li><b>전체 집합만 보기:</b> 모든 동물을 못 볼 수 있으므로 <code>dp[full]</code>만 보면 틀립니다.</li>
+    <li><b>시간대가 없는 동물:</b> M = 0일 수 있고, 구간이 없는 동물은 볼 수 없습니다. 답이 0인 경우도 처리되는지 확인하세요.</li>
+  </ul>
+  <div class="lang seg" data-code="sol"><button aria-pressed="true" data-l="py">Python</button><button aria-pressed="false" data-l="cpp">C++</button></div>
+  <pre class="src" id="code-sol"></pre>
+</section>
+</main>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const EX=[
+ {name:'예제 1', N:3, K:12, edges:[[0,1,2],[1,2,2],[2,3,2],[3,0,3]], win:{1:[[3,4]],2:[[5,6]],3:[[7,8]]},
+  pos:{0:[90,250],1:[90,60],2:[390,60],3:[390,250]}, vb:[0,0,480,310]},
+ {name:'예제 2', N:2, K:8, edges:[[0,1,3],[1,2,1]], win:{1:[[0,2],[5,6]],2:[[4,4]]},
+  pos:{0:[70,70],1:[260,70],2:[410,70]}, vb:[0,0,480,140]},
+ {name:'예제 3', N:1, K:5, edges:[[0,1,3]], win:{1:[[3,5]]},
+  pos:{0:[100,70],1:[380,70]}, vb:[0,0,480,140]}
+];
+const ROUTES=[
+ {label:'예제 1', ex:0, frames:[
+  {t:0, at:0, seen:[], msg:'0초에 출입구에서 출발합니다. 목표는 K = 12초 안에 돌아오는 것입니다.'},
+  {t:2, at:1, edge:[0,1], seen:[], msg:'2초에 1번 우리에 도착합니다. 1번 동물은 3초부터 나오므로 1초 기다립니다.'},
+  {t:3, at:1, seen:[1], msg:'3초에 <b>1번 동물</b>을 봅니다.'},
+  {t:5, at:2, edge:[1,2], seen:[1,2], msg:'5초에 2번 우리에 도착합니다. 등장 시간대 [5, 6] 안이라 바로 <b>2번 동물</b>을 봅니다.'},
+  {t:7, at:3, edge:[2,3], seen:[1,2,3], msg:'7초에 3번 우리에 도착해 바로 <b>3번 동물</b>을 봅니다.'},
+  {t:10, at:0, edge:[3,0], seen:[1,2,3], msg:'10초에 출입구로 돌아옵니다. K = 12 이내이므로 <b>답은 3</b>입니다.'}]},
+ {label:'예제 2', ex:1, frames:[
+  {t:0, at:0, seen:[], msg:'0초에 출발합니다. 1번 동물은 [0, 2]와 [5, 6], 2번 동물은 4초에만 나옵니다.'},
+  {t:3, at:1, edge:[0,1], seen:[], msg:'3초에 1번 우리를 지납니다. 첫 시간대는 끝났고 다음 시간대는 5초입니다. 여기서 기다리지 않고 지나갑니다.'},
+  {t:4, at:2, edge:[1,2], seen:[2], msg:'4초에 2번 우리에 도착해 딱 맞게 <b>2번 동물</b>을 봅니다.'},
+  {t:5, at:1, edge:[1,2], seen:[2,1], msg:'5초에 1번 우리로 돌아와 <b>1번 동물</b>을 봅니다. 같은 우리를 두 번 지났습니다.'},
+  {t:8, at:0, edge:[0,1], seen:[2,1], msg:'8초에 출입구로 돌아옵니다. K = 8과 정확히 같아 인정됩니다. <b>답은 2</b>입니다.'}]},
+ {label:'예제 2: 1번 먼저 기다리기', ex:1, frames:[
+  {t:0, at:0, seen:[], msg:'가까운 1번 동물부터 보려는 경로입니다.'},
+  {t:3, at:1, edge:[0,1], seen:[], msg:'3초에 1번 우리에 도착합니다. 다음 시간대인 5초까지 기다리기로 합니다.'},
+  {t:5, at:1, seen:[1], msg:'5초에 <b>1번 동물</b>을 봅니다. 그러나 2번 동물이 나오는 4초는 이미 지났습니다.'},
+  {t:8, at:0, edge:[0,1], seen:[1], msg:'8초에 출입구로 돌아옵니다. <b>한 마리</b>만 봐서 최적이 아닙니다. 가까운 동물부터 보는 탐욕법은 실패합니다.'}]},
+ {label:'예제 3', ex:2, frames:[
+  {t:0, at:0, seen:[], msg:'0초에 출발합니다. 1번 동물은 [3, 5]에 나오고 K = 5입니다.'},
+  {t:3, at:1, edge:[0,1], seen:[1], msg:'3초에 1번 우리에 도착해 동물을 볼 수 있습니다. 문제는 돌아오는 시간입니다.'},
+  {t:6, at:0, edge:[0,1], seen:[], late:true, msg:'돌아오면 6초가 되어 K = 5를 넘깁니다. 이 경로는 인정되지 않으므로 <b>답은 0</b>입니다. 출입구에서 기다리다 끝내는 것이 유일하게 가능한 행동입니다.'}]}
+];
+
+/* ---------- helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+const gcol = c => 'g'+(((c-1)%5)+1);
+const $ = (root, k) => root.querySelector(`[data-k="${k}"]`);
+const bin = (m,n) => m.toString(2).padStart(n,'0');
+const fmt = x => x===Infinity ? '∞' : x;
+
+function drawGraph(svg, ex, st={}){
+  svg.innerHTML=''; svg.setAttribute('viewBox', ex.vb.join(' '));
+  const gE=el('g',{},svg), gH=el('g',{},svg), gL=el('g',{},svg), gN=el('g',{},svg);
+  const hot=st.edge? [st.edge[0],st.edge[1]].sort((a,b)=>a-b).join('-') : null;
+  for(const [a,b,t] of ex.edges){
+    const s=[a,b].sort((p,q)=>p-q).join('-')===hot ? 'hot':'normal';
+    const [x1,y1]=ex.pos[a], [x2,y2]=ex.pos[b];
+    el('line',{x1,y1,x2,y2,class:'e e-'+s},gE);
+    const mx=(x1+x2)/2, my=(y1+y2)/2, g=el('g',{class:'el el-'+s},gL);
+    el('rect',{x:mx-13,y:my-10,width:26,height:20,rx:10},g);
+    el('text',{x:mx,y:my+4},g).textContent=t;
+  }
+  if(st.hop){ const [x1,y1]=ex.pos[st.hop[0]], [x2,y2]=ex.pos[st.hop[1]]; el('line',{x1,y1,x2,y2,class:'hop'},gH); }
+  for(let v=0; v<=ex.N; v++){
+    const [x,y]=ex.pos[v], ns=(st.node && st.node[v]) || {};
+    const g=el('g',{class:'n'+(ns.ring?' n-'+ns.ring:'')},gN);
+    const shape = v===0 ? el('rect',{x:x-29,y:y-22,width:58,height:44,rx:10},g) : el('circle',{cx:x,cy:y,r:23},g);
+    if(ns.fill) shape.style.fill=`var(--${ns.fill})`;
+    const t=el('text',{x,y:y+5.5,class:v===0?'door':''},g); t.textContent= v===0?'출입구':v;
+  }
+}
+
+/* rows: [{label, bars:[[a,b]], color}], T: 축 끝 */
+function drawStrip(svg, rows, T, o={}){
+  const W=620, L=52, R=18, TOP=10, RH=30, H=TOP+rows.length*RH+24;
+  const X=s=>L+(W-L-R)*s/T, step=T<=12?1:(T<=20?2:5);
+  let s='';
+  for(let t=0;t<=T;t+=step){ s+=`<line class="ts-tick" x1="${X(t)}" y1="${TOP}" x2="${X(t)}" y2="${H-22}"/><text class="ts-t" x="${X(t)}" y="${H-6}">${t}</text>`; }
+  rows.forEach((r,k)=>{
+    const y=TOP+k*RH+RH/2;
+    s+=`<text class="ts-r" x="0" y="${y+5}">${r.label}</text><line class="ts-base" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/>`;
+    for(const [a,b] of r.bars){ const x=a===b?X(a)-4:X(a), w=a===b?8:X(b)-X(a);
+      s+=`<rect class="ts-bar${r.dim?' dim':''}" x="${x}" y="${y-9}" width="${w}" height="18" rx="4" style="fill:var(--${r.color})"/>`; }
+  });
+  if(o.K!=null) s+=`<line class="ts-k" x1="${X(o.K)}" y1="${TOP-6}" x2="${X(o.K)}" y2="${H-22}"/>`;
+  if(o.now!=null) s+=`<line class="ts-now" x1="${X(Math.min(o.now,T))}" y1="${TOP-6}" x2="${X(Math.min(o.now,T))}" y2="${H-22}"/>`;
+  for(const d of (o.dots||[])){ const y=TOP+d.row*RH+RH/2; s+=`<circle class="${d.miss?'ts-miss':'ts-dot'}" cx="${X(d.t)}" cy="${y}" r="6.5"/>`; }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=s;
+}
+const exRows = ex => Array.from({length:ex.N},(_,k)=>({label:`${k+1}번`, bars:ex.win[k+1]||[], color:gcol(k+1)}));
+
+function makeStepper(root, frames, render, start=0){
+  const ctr=root.querySelector('.controls');
+  ctr.innerHTML='<button data-a="first">처음</button><button data-a="prev">이전</button><button data-a="play">자동 재생</button><button data-a="next" class="primary">다음</button><span class="pos"></span>';
+  const [bFirst,bPrev,bPlay,bNext]=ctr.querySelectorAll('button'), pos=ctr.querySelector('.pos');
+  let i=start, timer=null;
+  const stop=()=>{ clearInterval(timer); timer=null; bPlay.textContent='자동 재생'; };
+  const show=()=>{ render(frames[i], i, frames); root.querySelector('.caption').innerHTML=frames[i].msg;
+    pos.textContent=`${i+1} / ${frames.length}`; bPrev.disabled=bFirst.disabled=i===0; bNext.disabled=i===frames.length-1; };
+  bFirst.onclick=()=>{ stop(); i=0; show(); };
+  bPrev.onclick=()=>{ stop(); if(i>0){ i--; show(); } };
+  bNext.onclick=()=>{ stop(); if(i<frames.length-1){ i++; show(); } };
+  bPlay.onclick=()=>{
+    if(timer){ stop(); return; }
+    if(i===frames.length-1) i=0, show();
+    bPlay.textContent='멈춤';
+    timer=setInterval(()=>{ if(i<frames.length-1){ i++; show(); } if(i===frames.length-1) stop(); }, 1400);
+  };
+  show();
+  return { set(f, s=0){ stop(); frames=f; i=s; show(); } };
+}
+function segButtons(seg, items, onPick, init=0){
+  const bs=items.map((label,k)=>{ const b=document.createElement('button'); b.textContent=label; b.setAttribute('aria-pressed', k===init);
+    b.onclick=()=>{ bs.forEach(x=>x.setAttribute('aria-pressed', x===b)); onPick(k); }; seg.appendChild(b); return b; });
+}
+
+/* ---------- route demo ---------- */
+(function(){
+  const root=document.getElementById('d-route'), svg=root.querySelector('.canvas svg'), strip=root.querySelector('svg.strip'), side=root.querySelector('.side');
+  let R=ROUTES[0];
+  const render=f=>{
+    const ex=EX[R.ex], node={};
+    for(const v of f.seen) node[v]={fill:gcol(v)};
+    node[f.at]=Object.assign(node[f.at]||{}, {ring:'cur'});
+    drawGraph(svg, ex, {edge:f.edge, node});
+    drawStrip(strip, exRows(ex), Math.max(ex.K, f.t), {K:ex.K, now:f.t});
+    side.innerHTML=`<div><p class="lbl">지금 시각</p><div class="big${f.late?' over':''}">${f.t}<span class="of">초 / K = ${ex.K}</span></div></div>
+      <div><p class="lbl">본 동물</p><div class="row">${f.seen.length? f.seen.map(v=>`<span class="cell" style="background:var(--${gcol(v)})">${v}번</span>`).join('') : '<span class="empty">아직 없음</span>'}</div></div>
+      <div><p class="lbl">지금 위치</p><div class="stat">${f.at===0?'출입구':f.at+'번 우리'}</div></div>`;
+  };
+  const st=makeStepper(root, R.frames, render);
+  segButtons(document.getElementById('route-seg'), ROUTES.map(r=>r.label), k=>{ R=ROUTES[k]; st.set(R.frames); });
+})();
+
+/* ---------- flowcharts ---------- */
+function flow(svg, W, H, parts, mid){
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let s=`<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>`;
+  const txt=(cx,cy,lines,cls='')=> lines.map((t,i)=>`<text class="fc-t ${cls}" x="${cx}" y="${cy+5+(i-(lines.length-1)/2)*19}">${t}</text>`).join('');
+  for(const p of parts){
+    if(p.t==='pill'){ s+=`<rect class="fc-pill" x="${p.cx-p.w/2}" y="${p.y}" width="${p.w}" height="34" rx="17"/>`+txt(p.cx,p.y+17,p.l,p.m?'m':''); }
+    if(p.t==='box'){ s+=`<rect class="${p.key?'fc-key':'fc-box'}" x="${p.cx-p.w/2}" y="${p.y}" width="${p.w}" height="${p.h}" rx="8"/>`+txt(p.cx,p.y+p.h/2,p.l,p.m?'m':''); }
+    if(p.t==='dia'){ const {cx,cy,w,h}=p; s+=`<polygon class="fc-dia" points="${cx},${cy-h/2} ${cx+w/2},${cy} ${cx},${cy+h/2} ${cx-w/2},${cy}"/>`+txt(cx,cy,p.l,p.m?'m':''); }
+    if(p.t==='a'){ s+=`<polyline class="fc-a" points="${p.p.map(q=>q.join(',')).join(' ')}" marker-end="url(#${mid})"/>`; }
+    if(p.t==='lab'){ s+=`<text class="fc-l" x="${p.x}" y="${p.y}">${p.s}</text>`; }
+    if(p.t==='head'){ s+=`<text class="fc-head" x="${p.x}" y="${p.y}">${p.s}</text>`; }
+  }
+  svg.innerHTML=s;
+}
+flow(document.getElementById('fc1'), 400, 540, [
+  {t:'head', x:200, y:18, s:'전체 과정'},
+  {t:'pill', cx:200, y:34, w:170, l:['입력 받기']},
+  {t:'a', p:[[200,68],[200,90]]},
+  {t:'box', cx:200, y:92, w:300, h:56, l:['dist 초기화','중복된 길은 가장 짧은 것만']},
+  {t:'a', p:[[200,148],[200,170]]},
+  {t:'box', cx:200, y:172, w:300, h:42, l:['플로이드–워셜 (N+1개 장소)'], key:true},
+  {t:'a', p:[[200,214],[200,236]]},
+  {t:'box', cx:200, y:238, w:300, h:56, l:['동물별 등장 구간을','정렬하고 병합']},
+  {t:'a', p:[[200,294],[200,316]]},
+  {t:'box', cx:200, y:318, w:300, h:56, l:['출입구에서 첫 동물로','시작 상태 채우기']},
+  {t:'a', p:[[200,374],[200,396]]},
+  {t:'box', cx:200, y:398, w:300, h:56, l:['mask를 1부터 키우며','모든 (i, j) 전이'], key:true},
+  {t:'a', p:[[200,454],[200,476]]},
+  {t:'pill', cx:200, y:478, w:320, l:['값이 있는 mask의 최대 원소 수 출력']},
+], 'ah1');
+flow(document.getElementById('fc2'), 410, 540, [
+  {t:'head', x:200, y:18, s:'i 다음에 j 보기'},
+  {t:'pill', cx:160, y:34, w:210, l:['now = dp[mask][i]'], m:true},
+  {t:'a', p:[[160,68],[160,90]]},
+  {t:'box', cx:160, y:92, w:280, h:40, l:['arrival = now + dist[i][j]'], m:true},
+  {t:'a', p:[[160,132],[160,154]]},
+  {t:'dia', cx:160, cy:202, w:230, h:92, l:['arrival 이후','등장 구간이 있나?']},
+  {t:'a', p:[[275,202],[326,202]]}, {t:'lab', x:282, y:192, s:'아니오'},
+  {t:'box', cx:366, y:182, w:76, h:40, l:['버림']},
+  {t:'a', p:[[160,248],[160,274]]}, {t:'lab', x:168, y:266, s:'예'},
+  {t:'box', cx:160, y:276, w:280, h:40, l:['seen = 가장 이른 관람 시각']},
+  {t:'a', p:[[160,316],[160,338]]},
+  {t:'dia', cx:160, cy:388, w:250, h:96, l:['seen + dist[j][0]','≤ K ?'], m:true},
+  {t:'a', p:[[285,388],[326,388]]}, {t:'lab', x:288, y:378, s:'아니오'},
+  {t:'box', cx:366, y:368, w:76, h:40, l:['버림']},
+  {t:'a', p:[[160,436],[160,462]]}, {t:'lab', x:168, y:454, s:'예'},
+  {t:'box', cx:160, y:464, w:280, h:56, l:['dp[mask | (1 &lt;&lt; j)][j]','= min(기존 값, seen)'], key:true, m:true},
+], 'ah2');
+
+/* ---------- Floyd-Warshall ---------- */
+function floyd(ex){
+  const n=ex.N, d=Array.from({length:n+1},(_,u)=>Array.from({length:n+1},(_,v)=>u===v?0:Infinity));
+  for(const [u,v,t] of ex.edges) if(t<d[u][v]) d[u][v]=d[v][u]=t;
+  const F=[{d:d.map(r=>r.slice()), msg:'길이 직접 이어진 칸만 시간을 적고 나머지는 ∞로 둡니다. 자기 자신까지는 0입니다.'}];
+  for(let via=0; via<=n; via++) for(let u=0; u<=n; u++) for(let v=u+1; v<=n; v++){
+    if(u===via||v===via) continue;
+    const cand=d[u][via]+d[via][v], old=d[u][v], up=cand<old;
+    if(up) d[u][v]=d[v][u]=cand;
+    const nm=x=>x===0?'출입구':x+'번', nmo=x=>x===0?'출입구를':x+'번을';
+    F.push({d:d.map(r=>r.slice()), via, u, v, cand, old, up,
+      msg: up ? `${nmo(via)} 거치면 ${nm(u)}에서 ${nm(v)}까지 ${d[u][via]} + ${d[via][v]} = <b>${cand}</b>입니다. ${old===Infinity?'지금까지 알던 길이 없었으니':`기존 ${old}보다 빠르니`} 표를 갱신합니다.`
+         : cand===Infinity ? `경유지 ${via}: ${nm(u)}에서 ${nm(via)}, ${nm(via)}에서 ${nm(v)}까지 아는 길이 아직 다 있지 않아 비교할 수 없습니다.`
+         : `경유지 ${via}: ${nmo(via)} 거친 시간 ${cand}는 기존 ${fmt(old)}보다 빠르지 않습니다. 그대로 둡니다.`});
+  }
+  F.push({d:d.map(r=>r.slice()), msg:'모든 경유지를 확인했습니다. 이제 표의 값이 두 장소 사이의 최단 시간입니다.'});
+  return F;
+}
+(function(){
+  const root=document.getElementById('d-fw'), svg=root.querySelector('svg'), ex=EX[0], n=ex.N;
+  makeStepper(root, floyd(ex), f=>{
+    const node={}; if(f.u!=null){ node[f.u]={ring:'cur'}; node[f.v]={ring:'cur'}; node[f.via]={ring:'via'}; }
+    drawGraph(svg, ex, {node});
+    let h='<table class="mat"><tr><th></th>'; for(let v=0;v<=n;v++) h+=`<th>${v}</th>`; h+='</tr>';
+    for(let u=0;u<=n;u++){ h+=`<tr><th>${u}</th>`; for(let v=0;v<=n;v++){
+      const tgt=f.u!=null&&((u===f.u&&v===f.v)||(u===f.v&&v===f.u)), src=f.u!=null&&((u===f.u&&v===f.via)||(u===f.via&&v===f.v));
+      const cls= tgt?(f.up?'up':'tgt'): src?'src': u===v?'self':'';
+      h+=`<td class="${cls}">${fmt(f.d[u][v])}</td>`; } h+='</tr>'; }
+    $(root,'mat').innerHTML=h+'</table>';
+    $(root,'calc').innerHTML= f.u==null ? '—' : `via = ${f.via}<br>dist[${f.u}][${f.via}] + dist[${f.via}][${f.v}] = ${fmt(f.cand)}<br>dist[${f.u}][${f.v}] = ${f.up?`${fmt(f.old)} → <b>${f.cand}</b>`:fmt(f.old)}`;
+  });
+})();
+
+/* ---------- interval merge ---------- */
+const RAW=[[7,9],[2,6],[12,13],[3,5],[9,10]], SORTED=RAW.slice().sort((p,q)=>p[0]-q[0]||p[1]-q[1]);
+(function(){
+  const root=document.getElementById('d-merge'), strip=root.querySelector('svg.strip');
+  const merged=[], F=[{k:-1, res:[], msg:`입력은 순서 없이 주어집니다: ${RAW.map(w=>`[${w[0]}, ${w[1]}]`).join(', ')}. 시작 시각으로 정렬하고 위에서부터 봅니다.`}];
+  SORTED.forEach(([a,b],k)=>{
+    const last=merged[merged.length-1]; let msg;
+    if(last && a<=last[1]){
+      const old=last[1]; last[1]=Math.max(old,b);
+      msg = last[1]===old ? `[${a}, ${b}]의 끝이 이전 구간의 끝보다 작습니다. 끝 시각은 <code>max(${old}, ${b}) = ${old}</code>입니다. <code>max</code> 없이 덮어쓰면 구간이 줄어듭니다.`
+                          : `[${a}, ${b}]의 시작이 이전 끝 이하이므로 이어 붙입니다. 구간이 늘어나 [${last[0]}, ${last[1]}]이 됩니다.`;
+    } else { merged.push([a,b]); msg = last ? `[${a}, ${b}]의 시작이 이전 끝보다 뒤이므로 새 구간으로 넣습니다.` : `첫 구간 [${a}, ${b}]을 그대로 넣습니다.`; }
+    F.push({k, res:merged.map(w=>w.slice()), msg});
+  });
+  F[F.length-1].msg += ` 결과의 시작과 끝이 모두 증가합니다.`;
+  makeStepper(root, F, f=>{
+    const rows=SORTED.map((w,k)=>({label:`#${k+1}`, bars:[w], color:k===f.k?'g3':'g2', dim:k>f.k}));
+    rows.push({label:'병합', bars:f.res, color:'g1'});
+    drawStrip(strip, rows, 14);
+    $(root,'res').innerHTML= f.res.length? f.res.map(w=>`<span class="cell">[${w[0]}, ${w[1]}]</span>`).join('') : '<span class="empty">아직 없음</span>';
+  });
+})();
+
+/* ---------- query ---------- */
+(function(){
+  const root=document.getElementById('d-query'), strip=root.querySelector('svg.strip'), W=[[2,6],[7,10],[12,13]];
+  const cap=root.querySelector('.caption');
+  const show=x=>{
+    const p=W.findIndex(w=>w[1]>=x), seen=p<0?null:Math.max(x,W[p][0]);
+    drawStrip(strip,[{label:'등장',bars:W,color:'g1'}],14,{now:x,dots:seen==null?[]:[{row:0,t:seen}]});
+    $(root,'ends').innerHTML=W.map((w,k)=>`<span class="cell${k===p?' ring':''}"><small>${k}</small>${w[1]}</span>`).join('');
+    $(root,'starts').innerHTML=W.map((w,k)=>`<span class="cell${k===p?' ring':''}"><small>${k}</small>${w[0]}</span>`).join('');
+    cap.innerHTML = p<0 ? `<code>bisect_left(ends, ${x})</code> = ${W.length}로 범위를 벗어납니다. 남은 구간이 없어 <b>볼 수 없습니다</b>.`
+      : seen===x ? `<code>bisect_left(ends, ${x})</code> = ${p}. 구간 [${W[p][0]}, ${W[p][1]}] 안에 도착했으니 기다리지 않고 <b>${seen}초</b>에 봅니다.${x===W[p][1]?' 끝 시각과 정확히 같아도 볼 수 있습니다.':''}`
+      : `<code>bisect_left(ends, ${x})</code> = ${p}. 구간 [${W[p][0]}, ${W[p][1]}]이 시작하기 전이니 ${seen-x}초 기다려 <b>${seen}초</b>에 봅니다.`;
+  };
+  const xs=[...Array(15).keys()];
+  segButtons(document.getElementById('query-seg'), xs.map(String), k=>show(xs[k]), 6);
+  show(6);
+})();
+
+/* ---------- bitmask ---------- */
+(function(){
+  const root=document.getElementById('d-bit'), box=root.querySelector('.bits'), out=$(root,'out'), N=5;
+  let mask=0b01101;
+  const draw=()=>{
+    box.innerHTML='';
+    for(let k=N;k>=1;k--){ const on=mask>>(k-1)&1, b=document.createElement('button');
+      b.setAttribute('aria-pressed', !!on); b.setAttribute('aria-label', `${k}번 동물 ${on?'빼기':'넣기'}`);
+      if(on) b.style.background=`var(--${gcol(k)})`;
+      b.innerHTML=`<small>${k}번</small><b>${on}</b>`; b.onclick=()=>{ mask^=1<<(k-1); draw(); }; box.appendChild(b); }
+    const set=[]; for(let k=1;k<=N;k++) if(mask>>(k-1)&1) set.push(k);
+    let add=0; for(let k=1;k<=N;k++) if(!(mask>>(k-1)&1)){ add=k; break; }
+    out.innerHTML=`mask = ${bin(mask,N)}₂ = <b>${mask}</b>  →  동물 {${set.join(', ')}}, ${set.length}마리<br>`+
+      (add? `${add}번을 골랐나?  (mask >> ${add-1}) &amp; 1 = 0<br>${add}번을 더하기  mask | (1 &lt;&lt; ${add-1}) = ${bin(mask|1<<add-1,N)}₂ = ${mask|1<<add-1}`
+          : `모든 동물이 들어 있습니다. mask = (1 &lt;&lt; ${N}) − 1`);
+  };
+  draw();
+})();
+
+/* ---------- DP ---------- */
+function shortest(ex){ const F=floyd(ex); return F[F.length-1].d; }
+function earliest(ex,j,x){ for(const [a,b] of (ex.win[j]||[])) if(b>=x) return Math.max(x,a); return Infinity; }
+function dpFrames(ex){
+  const N=ex.N, K=ex.K, d=shortest(ex), FULL=1<<N;
+  const dp=Array.from({length:FULL},()=>Array(N+1).fill(Infinity));
+  const F=[]; let best=0;
+  const copy=()=>dp.map(r=>r.slice());
+  const pc=m=>{ let c=0; while(m){ c+=m&1; m>>=1; } return c; };
+  F.push({dp:copy(), best, msg:`출입구에서 출발합니다. 표는 비어 있고 K = ${K}입니다. 먼저 각 동물을 첫 번째로 보는 경우를 채웁니다.`});
+  const attempt=(mask,i,j,now)=>{
+    const from=i===0?0:i, arrival=now+d[from][j], seen=earliest(ex,j,arrival), home=d[j][0], next=mask|1<<(j-1), label=`dp[${bin(next,N)}][${j}번]`;
+    const head= i===0 ? `출입구에서 <b>${j}번</b>으로 갑니다. ${arrival}초 도착.` : `dp[${bin(mask,N)}][${i}번] = ${now}초에서 <b>${j}번</b>으로 갑니다. ${now} + ${d[from][j]} = ${arrival}초 도착.`;
+    let kind, msg;
+    if(seen===Infinity){ kind='none'; msg=`${head} 등장 구간이 모두 끝나 있어 버립니다.`; }
+    else {
+      const wait=seen>arrival?` ${seen-arrival}초 기다려 ${seen}초에 봅니다.`:` 바로 봅니다.`;
+      if(seen+home>K){ kind='late'; msg=`${head}${wait} 돌아가면 ${seen} + ${home} = ${seen+home}초로 K = ${K}를 넘어 버립니다.`; }
+      else if(seen<dp[next][j]){ kind='ok'; dp[next][j]=seen; const c=pc(next); const nb=c>best; if(nb) best=c;
+        msg=`${head}${wait} ${seen+home}초에 돌아갈 수 있으니 표에 기록합니다. <b>${label} = ${seen}</b>.${nb?` 지금까지의 답은 ${best}입니다.`:''}`; }
+      else { kind='keep'; msg=`${head}${wait} 이미 더 이른 값(${dp[next][j]}초)이 있어 그대로 둡니다.`; }
+    }
+    F.push({dp:copy(), best, src:i?[mask,i]:null, dst:[next,j], mask, i, j, now, arrival, seen, home, kind, msg});
+  };
+  for(let j=1;j<=N;j++) attempt(0,0,j,0);
+  for(let mask=1;mask<FULL;mask++) for(let i=1;i<=N;i++){
+    if(dp[mask][i]===Infinity) continue;
+    for(let j=1;j<=N;j++) if(!(mask>>(j-1)&1)) attempt(mask,i,j,dp[mask][i]);
+  }
+  let bm=0; for(let m=1;m<FULL;m++) if(pc(m)===best && dp[m].some(x=>x<Infinity)){ bm=m; break; }
+  F.push({dp:copy(), best, final:bm, msg: best? `표를 모두 채웠습니다. 값이 있는 mask 중 ${bin(bm,N)}의 원소가 가장 많으므로 <b>답은 ${best}</b>입니다.` : '저장된 상태가 하나도 없습니다. 아무 동물도 보고 돌아올 수 없으므로 <b>답은 0</b>입니다.'});
+  return F;
+}
+(function(){
+  const root=document.getElementById('d-dp'), svg=root.querySelector('.canvas svg'), strip=root.querySelector('svg.strip');
+  let ex=EX[0];
+  const render=f=>{
+    const N=ex.N, node={};
+    if(f.j){ const m=f.kind==='ok'?f.mask|1<<(f.j-1):f.mask;
+      for(let v=1;v<=N;v++) if(m>>(v-1)&1) node[v]={fill:gcol(v)};
+      node[f.i||0]=Object.assign(node[f.i||0]||{}, {ring:'look'});
+      node[f.j]=Object.assign(node[f.j]||{}, {ring:'cur'}); }
+    else if(f.final) for(let v=1;v<=N;v++) if(f.final>>(v-1)&1) node[v]={fill:gcol(v)};
+    drawGraph(svg, ex, {node, hop:f.j?[f.i||0,f.j]:null});
+    const dots=[]; if(f.j){ if(f.seen!==Infinity) dots.push({row:f.j-1,t:f.seen}); }
+    drawStrip(strip, exRows(ex), Math.max(ex.K, f.j&&f.arrival?f.arrival:0), {K:ex.K, now:f.j?f.arrival:null, dots});
+    let h='<table class="mat"><tr><th>mask</th>'; for(let i=1;i<=N;i++) h+=`<th>${i}번</th>`; h+='</tr>';
+    for(let m=1;m<1<<N;m++){ h+=`<tr><th>${bin(m,N)}</th>`; for(let i=1;i<=N;i++){
+      const inMask=m>>(i-1)&1, isS=f.src&&f.src[0]===m&&f.src[1]===i, isD=f.dst&&f.dst[0]===m&&f.dst[1]===i;
+      const cls= isS?'src': isD?(f.kind==='ok'?'up':'tgt'):'';
+      h+=`<td class="${cls}">${!inMask?'':f.dp[m][i]===Infinity?'·':f.dp[m][i]}</td>`; } h+='</tr>'; }
+    $(root,'tab').innerHTML=h+'</table>';
+    $(root,'calc').innerHTML= !f.j ? '—' : `arrival = ${f.arrival}<br>seen = ${f.seen===Infinity?'<span class="bad">없음</span>':f.seen}`+(f.seen===Infinity?'':`<br>seen + dist[${f.j}][0] = <span class="${f.seen+f.home>ex.K?'bad':''}">${f.seen+f.home}</span> / K = ${ex.K}`);
+    $(root,'best').textContent=f.best;
+  };
+  const st=makeStepper(root, dpFrames(ex), render);
+  segButtons(document.getElementById('dp-seg'), EX.map(e=>e.name), k=>{ ex=EX[k]; st.set(dpFrames(ex)); });
+})();
+
+/* ---------- code ---------- */
+const CODE={
+sol:{py:`import sys
+from bisect import bisect_left
+input = sys.stdin.readline
+
+N, L, M, K = map(int, input().split())
+
+# 1. 플로이드-워셜: 출입구(0번)까지 포함한 N+1개 장소
+INF = float('inf')
+dist = [[INF] * (N + 1) for _ in range(N + 1)]
+for i in range(N + 1):
+    dist[i][i] = 0
+for _ in range(L):
+    u, v, t = map(int, input().split())
+    if t < dist[u][v]:                    # 중복된 길은 가장 짧은 것만
+        dist[u][v] = dist[v][u] = t
+for via in range(N + 1):                  # 경유지 반복문이 가장 바깥
+    for u in range(N + 1):
+        for v in range(N + 1):
+            if dist[u][via] + dist[via][v] < dist[u][v]:
+                dist[u][v] = dist[u][via] + dist[via][v]
+
+# 2. 등장 구간 병합: 동물마다 시작과 끝이 모두 증가하도록 만든다
+windows = [[] for _ in range(N + 1)]
+for _ in range(M):
+    i, a, b = map(int, input().split())
+    windows[i].append((a, b))
+starts = [[] for _ in range(N + 1)]
+ends = [[] for _ in range(N + 1)]
+for i in range(1, N + 1):
+    for a, b in sorted(windows[i]):
+        if ends[i] and a <= ends[i][-1]:  # 겹치면 앞 구간을 늘린다
+            ends[i][-1] = max(ends[i][-1], b)
+        else:
+            starts[i].append(a)
+            ends[i].append(b)
+
+def earliest_seen(j, arrival):            # arrival 이후 j번을 볼 수 있는 첫 시각
+    p = bisect_left(ends[j], arrival)     # 끝 시각 >= arrival 인 첫 구간
+    if p == len(ends[j]):
+        return INF                        # 남은 구간이 없음
+    return max(arrival, starts[j][p])     # 구간 전이면 시작까지 기다림
+
+# 3. 외판원 순회 DP
+# dp[mask][i] = mask의 동물을 모두 보고 마지막에 i번을 본 가장 이른 시각
+FULL = 1 << N
+dp = [[INF] * N for _ in range(FULL)]     # i는 0부터: i번째 비트 = i+1번 동물
+
+for j in range(N):                        # 출입구에서 첫 동물로
+    seen = earliest_seen(j + 1, dist[0][j + 1])
+    if seen + dist[j + 1][0] <= K:
+        dp[1 << j][j] = seen
+
+answer = 0
+for mask in range(1, FULL):
+    for i in range(N):
+        now = dp[mask][i]
+        if now == INF:
+            continue
+        answer = max(answer, bin(mask).count('1'))  # 저장된 상태는 모두 퇴장 가능
+        for j in range(N):
+            if mask >> j & 1:             # 이미 고른 동물
+                continue
+            seen = earliest_seen(j + 1, now + dist[i + 1][j + 1])
+            if seen + dist[j + 1][0] > K: # 보고 나서 제때 돌아올 수 없음
+                continue
+            next_mask = mask | (1 << j)
+            if seen < dp[next_mask][j]:
+                dp[next_mask][j] = seen
+
+print(answer)`,
+cpp:`#include <bits/stdc++.h>
+using namespace std;
+
+const long long INF = 4e18;            // 합이 넘치지 않도록 더하기 전에 검사
+
+int N, L, M;
+long long K;
+long long dist[16][16];                // 거리 합은 K보다 커질 수 있어 long long
+vector<long long> starts[16], ends_[16];
+long long dp[1 << 15][15];
+
+long long earliestSeen(int j, long long arrival) {   // arrival 이후 첫 관람 시각
+    int p = lower_bound(ends_[j].begin(), ends_[j].end(), arrival) - ends_[j].begin();
+    if (p == (int)ends_[j].size()) return INF;       // 남은 구간이 없음
+    return max(arrival, starts[j][p]);               // 구간 전이면 기다림
+}
+
+int main() {
+    scanf("%d %d %d %lld", &N, &L, &M, &K);
+
+    // 1. 플로이드-워셜: 출입구(0번)까지 포함한 N+1개 장소
+    for (int i = 0; i <= N; i++)
+        for (int j = 0; j <= N; j++) dist[i][j] = (i == j) ? 0 : INF;
+    for (int e = 0; e < L; e++) {
+        int u, v; long long t;
+        scanf("%d %d %lld", &u, &v, &t);
+        dist[u][v] = dist[v][u] = min(dist[u][v], t);   // 중복된 길은 가장 짧은 것만
+    }
+    for (int via = 0; via <= N; via++)                  // 경유지 반복문이 가장 바깥
+        for (int u = 0; u <= N; u++)
+            for (int v = 0; v <= N; v++)
+                if (dist[u][via] < INF && dist[via][v] < INF)
+                    dist[u][v] = min(dist[u][v], dist[u][via] + dist[via][v]);
+
+    // 2. 등장 구간 병합: 동물마다 시작과 끝이 모두 증가하도록 만든다
+    vector<pair<long long,long long>> windows[16];
+    for (int e = 0; e < M; e++) {
+        int i; long long a, b;
+        scanf("%d %lld %lld", &i, &a, &b);
+        windows[i].push_back({a, b});
+    }
+    for (int i = 1; i <= N; i++) {
+        sort(windows[i].begin(), windows[i].end());
+        for (auto [a, b] : windows[i]) {
+            if (!ends_[i].empty() && a <= ends_[i].back())
+                ends_[i].back() = max(ends_[i].back(), b);   // 겹치면 앞 구간을 늘린다
+            else { starts[i].push_back(a); ends_[i].push_back(b); }
+        }
+    }
+
+    // 3. 외판원 순회 DP
+    // dp[mask][i] = mask의 동물을 모두 보고 마지막에 i번을 본 가장 이른 시각
+    int FULL = 1 << N;
+    for (int mask = 0; mask < FULL; mask++)
+        for (int i = 0; i < N; i++) dp[mask][i] = INF;
+
+    for (int j = 0; j < N; j++) {                       // 출입구에서 첫 동물로
+        long long seen = earliestSeen(j + 1, dist[0][j + 1]);
+        if (seen < INF && seen + dist[j + 1][0] <= K) dp[1 << j][j] = seen;
+    }
+
+    int answer = 0;
+    for (int mask = 1; mask < FULL; mask++) {
+        for (int i = 0; i < N; i++) {
+            long long now = dp[mask][i];
+            if (now == INF) continue;
+            answer = max(answer, __builtin_popcount(mask));   // 저장된 상태는 모두 퇴장 가능
+            for (int j = 0; j < N; j++) {
+                if (mask >> j & 1) continue;                  // 이미 고른 동물
+                long long seen = earliestSeen(j + 1, now + dist[i + 1][j + 1]);
+                if (seen == INF || seen + dist[j + 1][0] > K) continue;
+                int next = mask | (1 << j);
+                dp[next][j] = min(dp[next][j], seen);
+            }
+        }
+    }
+    printf("%d\\n", answer);
+}`}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function showCode(which, lang){
+  const re = lang==='py' ? /(#.*)$/gm : /(\/\/.*)$/gm;
+  document.getElementById('code-'+which).innerHTML = esc(CODE[which][lang]).replace(re,'<span class="cm">$1</span>');
+  document.querySelectorAll(`[data-code="${which}"] button`).forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===lang));
+}
+document.querySelectorAll('[data-code]').forEach(g=>{ g.querySelectorAll('button').forEach(b=>b.onclick=()=>showCode(g.dataset.code, b.dataset.l)); showCode(g.dataset.code,'py'); });
+</script>
